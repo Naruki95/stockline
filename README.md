@@ -31,7 +31,7 @@ Si vous préférez lancer les applications de manière indépendante directement
 Allez dans le dossier du serveur, restaurez les packages NuGet et lancez l'application :
 
 ```Bash
-cd backend/StockLine.Api/
+cd backend/src/StockLine.Api/
 dotnet restore
 dotnet run
 ```
@@ -44,7 +44,7 @@ Adresse par défaut : http://localhost:5196
 Ouvrez un nouveau terminal, allez dans le dossier du Front-end, installez les packages Node.js et lancez le serveur de développement :
 
 ```Bash
-cd frontend/
+cd frontend/stockline-web/
 npm install
 npm run dev
 ```
