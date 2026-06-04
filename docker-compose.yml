@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # 🗄️ 1. Base de Données SQL Server
+  stockline-db:
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    container_name: stockline-sql-server
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=VotreMotDePasseTrèsSécurisé123!
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+
+  # 🚀 2. API Back-end .NET 10
+  stockline-api:
+    image: stockline-api:latest
+    container_name: stockline-backend
+    build:
+      context: ./backend/src
+      dockerfile: StockLine.Api/Dockerfile
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Server=stockline-db;Database=StockLineDb;User Id=sa;Password=VotreMotDePasseTrèsSécurisé123!;TrustServerCertificate=True;
+      - AllowedOrigins=http://localhost:3000
+    depends_on:
+      - stockline-db
+
+  # 🌐 3. Application Web Front-end (React / Vite)
+  stockline-web:
+    image: stockline-web:latest
+    container_name: stockline-frontend
+    build:
+      context: ./frontend/stockline-web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - stockline-api
+
+volumes:
+  mssql-data:
